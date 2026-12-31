@@ -20,12 +20,11 @@ export function Cursor() {
     let raf = 0;
     let visible = false;
 
-    const dot = dotRef.current;
-    const ring = ringRef.current;
-
     const render = () => {
       ringX += (targetX - ringX) * 0.16;
       ringY += (targetY - ringY) * 0.16;
+      const dot = dotRef.current;
+      const ring = ringRef.current;
       if (dot) dot.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) translate(-50%, -50%)`;
       if (ring) ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
       raf = requestAnimationFrame(render);
@@ -40,6 +39,7 @@ export function Cursor() {
       }
       const el = event.target instanceof Element ? event.target.closest('[data-cursor]') : null;
       const mode = el?.getAttribute('data-cursor') ?? '';
+      const ring = ringRef.current;
       if (ring) {
         ring.dataset.mode = mode;
       }
@@ -48,8 +48,8 @@ export function Cursor() {
       visible = false;
       document.documentElement.classList.remove('cursor-visible');
     };
-    const onDown = () => ring?.classList.add('is-down');
-    const onUp = () => ring?.classList.remove('is-down');
+    const onDown = () => ringRef.current?.classList.add('is-down');
+    const onUp = () => ringRef.current?.classList.remove('is-down');
 
     window.addEventListener('pointermove', onMove, { passive: true });
     document.addEventListener('pointerleave', onLeave);

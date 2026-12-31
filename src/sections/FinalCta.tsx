@@ -2,14 +2,15 @@ import { useReducedMotion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { DropletScene } from '../components/DropletScene';
 import { ArrowDown, ArrowUpRight } from '../components/Icons';
-import { scrollToId } from '../lib/scroll';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function FinalCta() {
   const reduce = useReducedMotion();
+  const navigate = useNavigate();
   const sectionRef = useRef<HTMLElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -67,10 +68,10 @@ export function FinalCta() {
             </h2>
             <p className="final__lede">One glass at a time. One considered purifier. A clearer everyday.</p>
             <div className="final__actions">
-              <button className="btn btn--cyan btn--large" onClick={() => scrollToId('products')}>
+              <button className="btn btn--cyan btn--large" onClick={() => navigate('/products')}>
                 EXPLORE CRYSTAL <ArrowUpRight className="h-4 w-4" />
               </button>
-              <button className="btn btn--ghost btn--large" onClick={() => scrollToId('technology')}>
+              <button className="btn btn--ghost btn--large" onClick={() => navigate('/technology')}>
                 FIND YOUR PURIFIER
               </button>
             </div>
@@ -106,10 +107,10 @@ export function FinalCta() {
           </h2>
           <p className="final__lede">One glass at a time. One considered purifier. A clearer everyday.</p>
           <div className="final__actions">
-            <button className="btn btn--cyan btn--large" onClick={() => scrollToId('products')}>
+            <button className="btn btn--cyan btn--large" onClick={() => navigate('/products')}>
               EXPLORE CRYSTAL <ArrowUpRight className="h-4 w-4" />
             </button>
-            <button className="btn btn--ghost btn--large" onClick={() => scrollToId('technology')}>
+            <button className="btn btn--ghost btn--large" onClick={() => navigate('/technology')}>
               FIND YOUR PURIFIER
             </button>
           </div>

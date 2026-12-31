@@ -1,8 +1,8 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { ArrowUpRight, SparkIcon } from '../components/Icons';
 import { ParticleCanvas } from '../components/ParticleCanvas';
-import { scrollToId } from '../lib/scroll';
 
 type Finding = {
   id: string;
@@ -96,6 +96,7 @@ const fieldParticles = Array.from({ length: 16 }, (_, index) => ({
 }));
 
 export function Explore() {
+  const navigate = useNavigate();
   const fieldRef = useRef<HTMLDivElement>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [lens, setLens] = useState({ x: 50, y: 50 });
@@ -360,7 +361,7 @@ export function Explore() {
               ))}
             </div>
 
-            <button className="explore-panel__cta" onClick={() => scrollToId('purification')}>
+            <button className="explore-panel__cta" onClick={() => navigate('/purification')}>
               See how CRYSTAL takes each one on <ArrowUpRight className="h-4 w-4" />
             </button>
           </aside>

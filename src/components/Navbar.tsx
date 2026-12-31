@@ -1,22 +1,25 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { BagIcon, CloseIcon, LogoMark } from './Icons';
 import { useCart } from '../lib/cart';
-import { lockScroll, scrollToId, scrollToTop } from '../lib/scroll';
+import { lockScroll, scrollToTop } from '../lib/scroll';
 
 const links = [
-  { label: 'Home', target: 'home' },
-  { label: 'Our Technology', target: 'technology' },
-  { label: 'Products', target: 'products' },
-  { label: 'Our Story', target: 'story' },
-  { label: 'Support', target: 'support' },
+  { label: 'Home', to: '/' },
+  { label: 'Our Technology', to: '/technology' },
+  { label: 'Products', to: '/products' },
+  { label: 'Our Story', to: '/story' },
+  { label: 'Support', to: '/support' },
 ];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [active, setActive] = useState('home');
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const active = links.find((link) => link.to === pathname)?.to ?? '';
   const { count, openCart } = useCart();
 
   useEffect(() => {
@@ -33,37 +36,8 @@ export function Navbar() {
   }, [menuOpen]);
 
   useEffect(() => {
-    const ids = ['home', 'technology', 'products', 'story', 'support'];
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const mid = window.innerHeight * 0.45;
-      let current = '';
-      let best = Number.POSITIVE_INFINITY;
-      ids.forEach((id) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        const distance = mid < rect.top ? rect.top - mid : mid > rect.bottom ? mid - rect.bottom : 0;
-        if (distance < best) {
-          best = distance;
-          current = id;
-        }
-      });
-      if (current) setActive((previous) => (previous === current ? previous : current));
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, []);
+    setMenuOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     lockScroll(menuOpen);
@@ -78,9 +52,15 @@ export function Navbar() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const go = (target: string) => {
+  const go = (to: string) => {
+    const wasOpen = menuOpen;
     setMenuOpen(false);
-    window.setTimeout(() => scrollToId(target), menuOpen ? 80 : 0);
+    const run = () => {
+      if (to === pathname) scrollToTop();
+      else navigate(to);
+    };
+    if (wasOpen) window.setTimeout(run, 80);
+    else run();
   };
 
   return (
@@ -95,7 +75,8 @@ export function Navbar() {
           className="nav__logo"
           onClick={() => {
             setMenuOpen(false);
-            scrollToTop();
+            if (pathname === '/') scrollToTop();
+            else navigate('/');
           }}
           aria-label="CRYSTAL home"
           data-cursor="link"
@@ -107,10 +88,10 @@ export function Navbar() {
         <nav className="nav__links" aria-label="Primary">
           {links.map((link) => (
             <button
-              key={link.target}
-              className={`nav__link ${active === link.target ? 'is-active' : ''}`}
-              onClick={() => go(link.target)}
-              aria-current={active === link.target ? 'true' : undefined}
+              key={link.to}
+              className={`nav__link ${active === link.to ? 'is-active' : ''}`}
+              onClick={() => go(link.to)}
+              aria-current={active === link.to ? 'page' : undefined}
             >
               {link.label}
             </button>
@@ -168,9 +149,9 @@ export function Navbar() {
             <nav aria-label="Mobile">
               {links.map((link, index) => (
                 <motion.button
-                  key={link.target}
+                  key={link.to}
                   className="mobile-menu__link"
-                  onClick={() => go(link.target)}
+                  onClick={() => go(link.to)}
                   initial={{ opacity: 0, y: 34 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.18 + index * 0.06, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}

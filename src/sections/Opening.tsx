@@ -34,22 +34,15 @@ export function Opening() {
     const video = videoRef.current;
     if (!section || !video) return;
 
-    video.pause();
-    let lastSeek = -1;
-
-    const seekTo = (progress: number) => {
-      if (video.readyState < 1) return;
-      const max = Math.max(0, (Number.isFinite(video.duration) ? video.duration : 10) - 0.06);
-      const target = Math.min(max, progress * 9.55);
-      if (Math.abs(target - lastSeek) > 0.015) {
-        lastSeek = target;
-        try {
-          video.currentTime = target;
-        } catch {
-          // Ignore seeks before the browser has enough data.
-        }
-      }
+    // Let the video play at its own smooth speed; scroll only drives the text.
+    video.play().catch(() => undefined);
+    const syncTime = () => {
+      const frame = frameRef.current;
+      if (!frame) return;
+      const t = Math.min(10, Number.isFinite(video.currentTime) ? video.currentTime : 0);
+      frame.textContent = `00:${String(Math.floor(t)).padStart(2, '0')} / 00:10`;
     };
+    video.addEventListener('timeupdate', syncTime);
 
     const ctx = gsap.context(() => {
       const timeline = gsap.timeline({
@@ -58,16 +51,10 @@ export function Opening() {
           trigger: section,
           start: 'top top',
           end: 'bottom bottom',
-          scrub: 0.55,
+          scrub: 0.25,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
-            seekTo(self.progress);
             if (railRef.current) railRef.current.style.transform = `scaleY(${self.progress})`;
-            if (frameRef.current) {
-              const frame = Math.round(self.progress * 9.55 * 24);
-              frameRef.current.textContent = `00:${String(Math.round(self.progress * 9.55)).padStart(2, '0')} / 00:10`;
-              frameRef.current.dataset.frame = String(frame);
-            }
           },
         },
       });
@@ -79,7 +66,7 @@ export function Opening() {
       timeline
         .to(hintRef.current, { autoAlpha: 0, y: -14, duration: 0.28 }, 0.12)
         .to(lensInnerRef.current, { autoAlpha: 1, scale: 1, duration: 0.72 }, 0.5)
-        .to(textARef.current, { autoAlpha: 0, y: -70, filter: 'blur(8px)', duration: 0.5 }, 1.62)
+        .to(textARef.current, { autoAlpha: 0, y: -70, duration: 0.5 }, 1.62)
         .to(lensInnerRef.current, { scale: 1.18, duration: 0.8 }, 1.72)
         .fromTo(
           textBRef.current,
@@ -87,7 +74,7 @@ export function Opening() {
           { autoAlpha: 1, y: 0, duration: 0.66 },
           1.96,
         )
-        .to(textBRef.current, { autoAlpha: 0, y: -56, filter: 'blur(8px)', duration: 0.5 }, 3.34)
+        .to(textBRef.current, { autoAlpha: 0, y: -56, duration: 0.5 }, 3.34)
         .to(lensInnerRef.current, { autoAlpha: 0, scale: 0.68, duration: 0.45 }, 3.42)
         .fromTo(
           textCRef.current,
@@ -103,6 +90,7 @@ export function Opening() {
 
     return () => {
       window.removeEventListener('resize', onResize);
+      video.removeEventListener('timeupdate', syncTime);
       ctx.revert();
     };
   }, [reduce]);
@@ -170,6 +158,8 @@ export function Opening() {
           src="/videos/opening-tap.mp4"
           poster="/images/tap-pour.jpg"
           muted
+          loop
+          autoPlay
           playsInline
           preload="auto"
           aria-hidden="true"

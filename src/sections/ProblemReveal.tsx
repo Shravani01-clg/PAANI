@@ -2,6 +2,7 @@ import { useReducedMotion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowDown } from '../components/Icons';
 import { ParticleCanvas } from '../components/ParticleCanvas';
 
@@ -51,7 +52,7 @@ export function ProblemReveal() {
             trigger: section,
             start: 'top top',
             end: 'bottom bottom',
-            scrub: 0.6,
+            scrub: 0.3,
           },
         },
       );
@@ -67,7 +68,7 @@ export function ProblemReveal() {
             trigger: section,
             start: '18% top',
             end: '55% top',
-            scrub: 0.5,
+            scrub: 0.3,
           },
         },
       );
@@ -78,7 +79,7 @@ export function ProblemReveal() {
           trigger: section,
           start: 'top top',
           end: 'bottom bottom',
-          scrub: 0.6,
+          scrub: 0.3,
         },
       });
     }, section);
@@ -97,7 +98,7 @@ export function ProblemReveal() {
         <ParticleCanvas
           className="problem__canvas"
           density={0.000075}
-          maxParticles={110}
+          maxParticles={80}
           palette={['#65e5ff', '#dff9ff', '#2e86ff', '#e6c68a']}
           connect
         />
@@ -156,9 +157,9 @@ export function ProblemReveal() {
           <span>Invisible by nature.</span>
           <span className="problem__foot-line" aria-hidden="true" />
           <span>Not invisible to CRYSTAL.</span>
-          <a href="#technology" className="problem__scroll" aria-label="Continue to meet CRYSTAL">
+          <Link to="/technology" className="problem__scroll" aria-label="Continue to meet CRYSTAL">
             <ArrowDown className="h-4 w-4" />
-          </a>
+          </Link>
         </div>
       </div>
     </section>

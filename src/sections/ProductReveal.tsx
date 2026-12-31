@@ -2,8 +2,8 @@ import { useReducedMotion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { ArrowDown, ArrowUpRight } from '../components/Icons';
-import { scrollToId } from '../lib/scroll';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -21,6 +21,7 @@ const chapters = [
 
 export function ProductReveal() {
   const reduce = useReducedMotion();
+  const navigate = useNavigate();
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const chapterRefs = useRef<Array<HTMLSpanElement | null>>([]);
@@ -31,30 +32,8 @@ export function ProductReveal() {
     const video = videoRef.current;
     if (!section || !video) return;
 
-    video.pause();
-    let lastSeek = -1;
-    let lastProgress = 0;
-
-    const seekTo = (progress: number) => {
-      lastProgress = progress;
-      if (video.readyState < 1) return;
-      const max = Math.max(0, (Number.isFinite(video.duration) ? video.duration : 10) - 0.08);
-      const target = Math.min(max, 0.15 + progress * 9.35);
-      if (Math.abs(target - lastSeek) > 0.015) {
-        lastSeek = target;
-        try {
-          video.currentTime = target;
-        } catch {
-          // The browser may still be buffering. The next scroll event retries.
-        }
-      }
-    };
-
-    const onLoaded = () => {
-      lastSeek = -1;
-      seekTo(lastProgress);
-    };
-    video.addEventListener('loadedmetadata', onLoaded);
+    // The video plays on its own; scroll drives the copy and the product notes.
+    video.play().catch(() => undefined);
 
     const ctx = gsap.context(() => {
       const chromeRef = { current: null as HTMLSpanElement | null };
@@ -65,10 +44,9 @@ export function ProductReveal() {
           trigger: section,
           start: 'top top',
           end: 'bottom bottom',
-          scrub: 0.55,
+          scrub: 0.25,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
-            seekTo(self.progress);
             const p = self.progress;
             const current = p < 0.21 ? -1 : p < 0.52 ? 0 : p < 0.75 ? 1 : 2;
             chapterRefs.current.forEach((element, index) => {
@@ -101,7 +79,6 @@ export function ProductReveal() {
     }, section);
 
     return () => {
-      video.removeEventListener('loadedmetadata', onLoaded);
       ctx.revert();
     };
   }, [reduce]);
@@ -135,6 +112,8 @@ export function ProductReveal() {
           src="/videos/product-reveal.mp4"
           poster="/images/hero-dark.jpg"
           muted
+          loop
+          autoPlay
           playsInline
           preload="auto"
           aria-hidden="true"
@@ -191,7 +170,7 @@ export function ProductReveal() {
           <span className="eyebrow">Ready when you are</span>
           <h3 className="reveal__beat-title">Pure, on demand.</h3>
           <p>A soft halo. An integrated outlet. A ritual made effortless.</p>
-          <button className="btn btn--glass" onClick={() => scrollToId('purification')}>
+          <button className="btn btn--glass" onClick={() => navigate('/purification')}>
             See how it works <ArrowUpRight className="h-4 w-4" />
           </button>
         </div>
@@ -215,7 +194,7 @@ export function ProductReveal() {
           <span className="reveal__chrome-fill" />
         </div>
 
-        <button className="reveal__scroll-cue" onClick={() => scrollToId('purification')} aria-label="Scroll to purification process">
+        <button className="reveal__scroll-cue" onClick={() => navigate('/purification')} aria-label="Go to purification process">
           <ArrowDown className="h-4 w-4" />
         </button>
       </div>

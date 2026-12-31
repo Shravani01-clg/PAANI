@@ -260,6 +260,22 @@ export function Purification() {
             </div>
 
             <div className="purify__visual" aria-hidden="true">
+              <figure className="purify__film-wrap">
+                <video
+                  className="purify__film"
+                  src="/videos/filtration.mp4"
+                  poster="/images/filtration-top.jpg"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                />
+                <figcaption>
+                  <i />
+                  Live filtration
+                </figcaption>
+              </figure>
               <div className="purifier">
                 <div className="purifier__halo" />
                 <div className="purifier__cap">

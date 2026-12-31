@@ -1,6 +1,6 @@
+import { useNavigate } from 'react-router-dom';
 import { AnimatedLines, Reveal } from '../components/Reveal';
 import { QuoteIcon, ShieldIcon, SparkIcon } from '../components/Icons';
-import { scrollToId } from '../lib/scroll';
 
 const principles = [
   {
@@ -63,6 +63,7 @@ const testimonials = [
 ];
 
 export function Trust() {
+  const navigate = useNavigate();
   return (
     <section id="story" className="story" aria-labelledby="story-title">
       <div className="story__glow" aria-hidden="true" />
@@ -97,7 +98,7 @@ export function Trust() {
               CRYSTAL exists to close the gap between how water looks and how it is treated. We pair a considered
               multi-stage purification process with a form you will want to leave on the counter.
             </p>
-            <button className="text-link" onClick={() => scrollToId('technology')}>
+            <button className="text-link" onClick={() => navigate('/technology')}>
               See the technology
             </button>
           </Reveal>

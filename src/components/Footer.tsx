@@ -1,33 +1,44 @@
+import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowUpRight, LogoMark } from './Icons';
-import { scrollToId, scrollToTop } from '../lib/scroll';
+import { scrollToTop } from '../lib/scroll';
 
 const columns = [
   {
     title: 'Explore',
     links: [
-      { label: 'Home', target: 'home' },
-      { label: 'Our Technology', target: 'technology' },
-      { label: 'How it works', target: 'purification' },
-      { label: 'Products', target: 'products' },
+      { label: 'Home', to: '/' },
+      { label: 'The unseen', to: '/problem' },
+      { label: 'Our Technology', to: '/technology' },
+      { label: 'How it works', to: '/purification' },
+      { label: 'Products', to: '/products' },
     ],
   },
   {
     title: 'Discover',
     links: [
-      { label: 'Our Story', target: 'story' },
-      { label: 'What’s in your water', target: 'explore' },
-      { label: 'The transformation', target: 'transformation' },
+      { label: 'Our Story', to: '/story' },
+      { label: 'What’s in your water', to: '/explore' },
+      { label: 'The transformation', to: '/transformation' },
+      { label: 'Make every drop count', to: '/support' },
     ],
   },
 ];
 
 export function Footer() {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+
+  const go = (to: string) => {
+    if (to === pathname) scrollToTop();
+    else navigate(to);
+  };
+
   return (
-    <footer id="support" className="footer">
+    <footer className="footer">
       <div className="container footer__inner">
         <div className="footer__top">
           <div className="footer__brand">
-            <button className="footer__logo" onClick={scrollToTop} aria-label="CRYSTAL home">
+            <button className="footer__logo" onClick={() => go('/')} aria-label="CRYSTAL home">
               <LogoMark className="footer__mark" />
               <span>CRYSTAL</span>
             </button>
@@ -43,10 +54,8 @@ export function Footer() {
                 <h3>{column.title}</h3>
                 <ul>
                   {column.links.map((link) => (
-                    <li key={link.target}>
-                      <button onClick={() => scrollToId(link.target)}>
-                        {link.label}
-                      </button>
+                    <li key={link.to}>
+                      <button onClick={() => go(link.to)}>{link.label}</button>
                     </li>
                   ))}
                 </ul>
@@ -71,8 +80,8 @@ export function Footer() {
           <span>© {new Date().getFullYear()} CRYSTAL. Concept storefront.</span>
           <span className="footer__bottom-mid">Designed for clearer everyday rituals.</span>
           <div className="footer__legal">
-            <button onClick={() => scrollToId('story')}>Our approach</button>
-            <button onClick={() => scrollToId('explore')}>Educational visual only</button>
+            <button onClick={() => go('/story')}>Our approach</button>
+            <button onClick={() => go('/explore')}>Educational visual only</button>
             <button onClick={scrollToTop}>
               Back to top <ArrowUpRight className="h-3.5 w-3.5" />
             </button>

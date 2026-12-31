@@ -37,7 +37,7 @@ export function Transformation() {
           trigger: section,
           start: 'top top',
           end: 'bottom bottom',
-          scrub: 0.65,
+          scrub: 0.35,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             if (stickyRef.current) stickyRef.current.style.setProperty('--tw', self.progress.toFixed(3));
@@ -47,6 +47,7 @@ export function Transformation() {
 
       gsap.set('.tw-murk', { width: '50%', opacity: 1 });
       gsap.set('.tw-clear', { opacity: 0.35 });
+      gsap.set('.tw-glow', { opacity: 0.4, scale: 0.92 });
       gsap.set('.transform__headline', { y: 30, opacity: 0 });
 
       timeline
@@ -57,7 +58,8 @@ export function Transformation() {
         .to('.transform__labels-murky', { opacity: 0, y: -10, duration: 0.6 }, 0.75)
         .to('.tw-murk', { width: '0%', opacity: 0, duration: 1.9, ease: 'power2.inOut' }, 0.8)
         .to('.tw-clear', { opacity: 1, duration: 1.7, ease: 'power2.out' }, 0.95)
-        .to('.tw-glass', { boxShadow: '0 40px 100px rgba(30, 160, 220, 0.32)', duration: 1.2 }, 1.2)
+        .to('.tw-glow', { opacity: 1, scale: 1.1, duration: 1.4, ease: 'power2.out' }, 1.2)
+        .to('.tw-glass', { '--glass-boost': 1, duration: 1.4, ease: 'power2.out' }, 1.2)
         .to('.transform__labels-clear', { opacity: 1, y: 0, duration: 0.7, stagger: 0.1 }, 1.9)
         .to('.transform__flare', { opacity: 0.9, scale: 1.18, duration: 1.2 }, 1.6)
         .to({}, { duration: 0.5 });

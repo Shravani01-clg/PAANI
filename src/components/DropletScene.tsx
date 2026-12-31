@@ -129,7 +129,7 @@ function WaterScene({ progressRef }: SceneProps) {
 
       {/* Water surface */}
       <mesh ref={surfaceRef} position={[0, SURFACE_Y - 0.015, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <circleGeometry args={[12, 96]} />
+        <circleGeometry args={[12, 64]} />
         <meshPhysicalMaterial
           color="#04253f"
           roughness={0.14}
@@ -141,14 +141,14 @@ function WaterScene({ progressRef }: SceneProps) {
 
       {/* Soft horizon glow under the surface */}
       <mesh position={[0, SURFACE_Y - 0.035, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[3.2, 4.6, 96]} />
+        <ringGeometry args={[3.2, 4.6, 64]} />
         <meshBasicMaterial color="#0a4d7a" transparent opacity={0.22} side={THREE.DoubleSide} />
       </mesh>
 
       {/* Droplet */}
       <group ref={dropRef}>
         <mesh>
-          <sphereGeometry args={[0.46, 64, 64]} />
+          <sphereGeometry args={[0.46, 48, 48]} />
           <meshPhysicalMaterial
             color="#b7efff"
             roughness={0.03}
@@ -186,7 +186,7 @@ function WaterScene({ progressRef }: SceneProps) {
           rotation={[-Math.PI / 2, 0, 0]}
           visible={false}
         >
-          <ringGeometry args={[0.965, 1, 128]} />
+          <ringGeometry args={[0.965, 1, 96]} />
           <meshBasicMaterial
             color={index % 2 === 0 ? '#c8f8ff' : '#69dcff'}
             transparent
@@ -207,16 +207,8 @@ function WaterScene({ progressRef }: SceneProps) {
           }}
           visible={false}
         >
-          <sphereGeometry args={[0.05, 16, 16]} />
-          <meshPhysicalMaterial
-            color="#c9f6ff"
-            roughness={0.05}
-            metalness={0.1}
-            transmission={0.6}
-            thickness={0.4}
-            transparent
-            opacity={0.9}
-          />
+          <sphereGeometry args={[0.05, 12, 12]} />
+          <meshStandardMaterial color="#d8f9ff" roughness={0.15} metalness={0.1} transparent opacity={0.85} />
         </mesh>
       ))}
     </>
@@ -227,7 +219,7 @@ export function DropletScene({ progressRef }: SceneProps) {
   return (
     <Canvas
       className="final__canvas"
-      dpr={[1, 1.75]}
+      dpr={[1, 1.5]}
       gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
       camera={{ position: [0, 0.72, 6.3], fov: 36, near: 0.1, far: 40 }}
       frameloop="always"

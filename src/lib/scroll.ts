@@ -23,12 +23,22 @@ export function lockScroll(locked: boolean) {
   }
 }
 
+/** Jump to the top at once. Used when a new page opens. */
+export function resetScroll() {
+  lenis?.start();
+  document.documentElement.classList.remove('is-locked');
+  if (lenis) {
+    lenis.scrollTo(0, { immediate: true });
+  }
+  window.scrollTo(0, 0);
+}
+
 export function scrollToId(id: string) {
   const target = document.getElementById(id);
   if (!target) return;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (lenis) {
-    lenis.scrollTo(target, { offset: 0, duration: reduced ? 0 : 1.35 });
+    lenis.scrollTo(target, { offset: 0, duration: reduced ? 0 : 1 });
   } else {
     target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
   }
@@ -36,7 +46,7 @@ export function scrollToId(id: string) {
 
 export function scrollToTop() {
   if (lenis) {
-    lenis.scrollTo(0, { duration: 1.35 });
+    lenis.scrollTo(0, { duration: 0.9 });
   } else {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -45,7 +55,7 @@ export function scrollToTop() {
 export function scrollToY(top: number) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (lenis) {
-    lenis.scrollTo(top, { duration: reduced ? 0 : 1.1 });
+    lenis.scrollTo(top, { duration: reduced ? 0 : 0.8 });
   } else {
     window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
   }

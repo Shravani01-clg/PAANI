@@ -1,12 +1,14 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { BagIcon, CloseIcon, MinusIcon, PlusIcon } from './Icons';
 import { useCart } from '../lib/cart';
 import { formatINR, productById } from '../data/products';
-import { lockScroll, scrollToId } from '../lib/scroll';
+import { lockScroll } from '../lib/scroll';
 
 export function CartDrawer() {
   const { lines, isOpen, closeCart, setQuantity, removeItem, subtotal, count } = useCart();
+  const navigate = useNavigate();
   const [notice, setNotice] = useState('');
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -30,7 +32,7 @@ export function CartDrawer() {
 
   const goShopping = () => {
     closeCart();
-    window.setTimeout(() => scrollToId('products'), 180);
+    window.setTimeout(() => navigate('/products'), 180);
   };
 
   return (

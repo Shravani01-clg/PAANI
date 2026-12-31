@@ -19,7 +19,7 @@ export function Reveal({ children, className, delay = 0, y = 28, once = true, st
       initial={reduce ? { opacity: 1 } : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once, margin: '-8% 0px -8% 0px' }}
-      transition={{ duration: 0.85, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
@@ -28,7 +28,7 @@ export function Reveal({ children, className, delay = 0, y = 28, once = true, st
 
 const lineVariants: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.055 } },
+  show: { transition: { staggerChildren: 0.035 } },
 };
 
 const wordVariants: Variants = {
@@ -37,7 +37,7 @@ const wordVariants: Variants = {
     y: '0%',
     rotate: 0,
     opacity: 1,
-    transition: { duration: 0.95, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] },
   },
 };
 
@@ -85,7 +85,7 @@ export function AnimatedLines({
             {line.split(' ').map((word, wordIndex) => (
               <span key={`${word}-${wordIndex}`} className="inline-block overflow-hidden align-bottom">
                 <motion.span
-                  className="inline-block will-change-transform"
+                  className="inline-block"
                   variants={wordVariants}
                   transition={{ delay: delay + lineIndex * 0.05 }}
                 >
